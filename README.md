@@ -1,17 +1,19 @@
-# Radar B3
+# Mercado BR
 
 Painel de cotações da bolsa brasileira: ações mais negociadas, busca, página de detalhe com gráfico histórico, favoritos e tema claro/escuro.
 
-> 🔗 **Demo:** _adicione aqui o link da Vercel_
+Aplicação simples para demonstrar consumo de APIs, tratativa de carregamentos, loading e stale data.
+
+> 🔗 **Demo:** https://mercado-br-two.vercel.app/
 >
-> 📸 _adicione aqui um GIF ou print da aplicação_
 
 ## Funcionalidades
 
-- Lista das ações mais negociadas da B3, atualizada a cada poucos minutos
+- Lista das ações mais negociadas da B3, com horário da última atualização ("Atualizado em …")
+- Atualização automática a cada 60 s, com indicador "Atualizando…"; pausa com a aba oculta e, ao voltar, atualiza na hora se o intervalo já tiver passado
 - Busca por código ou nome com debounce; o termo fica na URL (`/?q=itau`), então dá para compartilhar o link
 - Página por ativo (`/ativo/PETR4`) com gráfico de 5 dias, 1 mês, 3 meses ou 1 ano, indicadores e faixa de 52 semanas
-- Favoritos salvos no navegador, com preço atualizado na página inicial e sincronizados entre abas
+- Favoritos salvos no navegador, com preço na página inicial atualizado junto com a lista e sincronizados entre abas
 - Tema claro/escuro sem "piscar" no carregamento
 - Skeletons de carregamento, estados vazios, página 404 e tela de erro com "tentar novamente"
 - Acessível: navegação por teclado, link "pular para o conteúdo", rótulos para leitores de tela e respeito a `prefers-reduced-motion`
@@ -56,24 +58,27 @@ Sem token, a brapi libera a lista e a busca de ativos e as cotações detalhadas
 ```
 src/
   app/
-    page.tsx                  → página inicial (lista + busca + favoritos)
+    layout.tsx                → layout raiz (cabeçalho, tema, "pular para o conteúdo")
+    page.tsx                  → página inicial (lista + busca + favoritos + "Atualizado em")
     ativo/[ticker]/page.tsx   → detalhe do ativo
     ativo/[ticker]/error.tsx  → erro com "tentar novamente"
     api/quotes/route.ts       → proxy para os favoritos
-    not-found.tsx
-  components/                 → tabela, gráfico, busca, favoritos, tema
+    not-found.tsx             → página 404
+  components/
+    asset-table.tsx           → tabela de ativos + skeleton
+    auto-refresh.tsx          → refresh automático a cada 60 s com indicador "Atualizando…"
+    favorites.tsx             → favoritos com preço atualizado
+    favorite-button.tsx       → botão de favoritar
+    price-chart.tsx           → gráfico histórico (Recharts)
+    search-bar.tsx            → busca com debounce, sincronizada com a URL
+    theme-provider.tsx        → provedor do next-themes
+    theme-toggle.tsx          → botão de tema claro/escuro
+    ui.tsx                    → peças comuns (variação, logo, skeleton)
   lib/
     brapi.ts                  → acesso à API, tipado e com cache
     favorites.ts              → hook de favoritos (localStorage)
     format.ts                 → formatação pt-BR (moeda, %, datas)
+    use-auto-refresh.ts       → timer de 60 s que pausa com a aba oculta
 ```
-
-## Próximos passos
-
-- [ ] Imagem de compartilhamento dinâmica por ativo (`opengraph-image.tsx`)
-- [ ] Testes com Vitest + Testing Library
-- [ ] Comparar dois ativos no mesmo gráfico
-
----
 
 Não é recomendação de investimento.

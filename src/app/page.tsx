@@ -17,7 +17,7 @@ export default function Home({ searchParams }: PageProps<"/">) {
       <section className="mb-8">
         <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Mercado hoje</h1>
         <p className="mt-1 text-muted">
-          As ações mais negociadas da B3, atualizadas a cada poucos minutos.
+          As ações mais negociadas da B3, atualizadas a cada minuto.
         </p>
       </section>
 
